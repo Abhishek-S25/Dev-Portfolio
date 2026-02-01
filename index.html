@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Abhishek Shukla | Full-Stack PHP Web Developer</title>
+    <meta name="description" content="Professional Portfolio of Abhishek Shukla, a Full-Stack Developer specializing in Laravel, CodeIgniter, and modern Web Technologies. Based in Dewas, MP.">
+    <meta name="keywords" content="Abhishek Shukla, Web Developer, PHP Developer, Laravel, CodeIgniter, Dewas, Portfolio">
+    <meta name="author" content="Abhishek Shukla">
+
+    <link rel="icon" type="image/png" href="images/developer.jpg"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--secondary);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+
+        /* FIXED: Timeline Styles */
+        .timeline-section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Timeline Center Line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            position: relative;
+            width: 45%;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Alternate sides */
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 70px;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+            padding-left: 70px;
+            text-align: left;
+        }
+
+        /* Timeline Content */
+        .timeline-content {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--accent);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content h3 {
+            color: var(--accent);
+        }
+
+        .timeline-content .date {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+            font-size: 1rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content .date {
+            color: var(--primary);
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        /* Timeline Marker */
+        .timeline-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 10;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-marker {
+            right: -12px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-marker {
+            left: -12px;
+            border-color: var(--accent);
+        }
+
+        /* Company/Institute Name */
+        .company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Timeline */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+                text-align: left;
+                left: 0 !important;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-right: 0;
+                padding-left: 70px;
+                text-align: left;
+            }
+            
+            .timeline-marker {
+                left: 19px !important;
+                right: auto !important;
+            }
+            
+            .timeline-content {
+                border-left: 4px solid var(--primary) !important;
+                border-right: none !important;
+            }
+            
+            .timeline-content h3 {
+                color: var(--primary) !important;
+            }
+            
+            .timeline-content .date {
+                color: var(--accent) !important;
+            }
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background-color: rgba(37, 99, 235, 0.2);
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+            animation: highlight-pulse 2s infinite;
+        }
+
+        @keyframes highlight-pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Floating Skill Icons */
+        .floating-skill {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .floating-skill i {
+            font-size: 1.5rem;
+        }
+
+        /* Position and animate each skill icon */
+        .skill-1 {
+            width: 70px;
+            height: 70px;
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+            background-color: #777BB3; /* PHP color */
+        }
+        
+        .skill-2 {
+            width: 60px;
+            height: 60px;
+            top: 25%;
+            right: 10%;
+            animation-delay: 1s;
+            background-color: #FF2D20; /* Laravel color */
+        }
+        
+        .skill-3 {
+            width: 65px;
+            height: 65px;
+            bottom: 30%;
+            left: 8%;
+            animation-delay: 2s;
+            background-color: #EFD81D; /* JavaScript color */
+        }
+        
+        .skill-4 {
+            width: 55px;
+            height: 55px;
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 3s;
+            background-color: #61DAFB; /* React color */
+        }
+        
+        .skill-5 {
+            width: 60px;
+            height: 60px;
+            top: 40%;
+            right: 5%;
+            animation-delay: 4s;
+            background-color: #339933; /* Node.js color */
+        }
+        
+        .skill-6 {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 15%;
+            animation-delay: 5s;
+            background-color: #4479A1; /* jQuery color */
+        }
+        
+        .skill-7 {
+            width: 55px;
+            height: 55px;
+            bottom: 40%;
+            right: 20%;
+            animation-delay: 1.5s;
+            background-color: #E34F26; /* HTML5 color */
+        }
+        
+        .skill-8 {
+            width: 50px;
+            height: 50px;
+            top: 20%;
+            right: 25%;
+            animation-delay: 3.5s;
+            background-color: #1572B6; /* CSS3 color */
+        }
+        
+        .skill-9 {
+            width: 65px;
+            height: 65px;
+            bottom: 15%;
+            left: 25%;
+            animation-delay: 2.5s;
+            background-color: #4DB33D; /* SQL color */
+        }
+        
+        .skill-10 {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            right: 8%;
+            animation-delay: 4.5s;
+            background-color: #333333; /* Git color */
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg); 
+            }
+            25% { 
+                transform: translate(10px, -15px) rotate(5deg); 
+            }
+            50% { 
+                transform: translate(-5px, -25px) rotate(-5deg); 
+            }
+            75% { 
+                transform: translate(-10px, -15px) rotate(3deg); 
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .skill-card.visible {
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--gray);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            /* overflow: hidden; */
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .project-card.visible {
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .project-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background-color: var(--light-gray);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Circle Image & Layout Enhancements */
+        .project-card {
+            position: relative;
+            padding-top: 45px; /* Space for the floating circle */
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-circle-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #fff;
+            position: absolute;
+            top: -42px;
+            left: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 3px solid var(--primary);
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .project-circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-link-group {
+            margin-top: auto;
+            padding-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .live-link {
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: 0.3s;
+        }
+
+        .live-link:hover {
+            color: var(--secondary);
+            letter-spacing: 0.5px;
+        }
+
+        /* Tag Colors (Professional UI) */
+        .tag-laravel { background: #fee2e2 !important; color: #ef4444 !important; }
+        .tag-php { background: #e0e7ff !important; color: #4f46e5 !important; }
+        .tag-sql { background: #fef3c7 !important; color: #d97706 !important; }
+        .tag-js { background: #fef9c3 !important; color: #854d0e !important; }
+        .tag-html { background: #ffedd5 !important; color: #ea580c !important; }
+        .tag-ui { background: #fae8ff !important; color: #a21caf !important; }
+        .tag-generic { background: #f1f5f9 !important; color: #475569 !important; }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-skill {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block; /* Hamburger icon dikhega */
+                z-index: 1001;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Shuruat mein screen ke bahar rahega */
+                width: 70%;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 30px;
+                transition: 0.4s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                z-index: 1000;
+            }
+
+            /* Jab JS 'active' class add karega */
+            .nav-links.active {
+                right: 0; /* Menu screen par aa jayega */
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Desktop Active Link Styling */
+        .nav-links li a {
+            position: relative;
+            transition: 0.3s;
+        }
+
+        /* Jab JS 'active' class lagaye */
+        .nav-links li a.active {
+            color: #3b82f6 !important; /* Aapka primary blue color */
+            font-weight: 700;
+        }
+
+        /* Underline effect for active tab */
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #3b82f6;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Abhishek<span>Shukla</span></a>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Floating Skill Icons -->
+    <section class="hero" id="home">
+        <!-- Floating Skill Icons -->
+        <div class="floating-skill skill-1">
+            <i class="fab fa-php" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-2">
+            <i class="fab fa-laravel" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-3">
+            <i class="fab fa-js-square" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-4">
+            <i class="fab fa-react" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-5">
+            <i class="fab fa-node-js" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-6">
+            <i class="fas fa-code" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-7">
+            <i class="fab fa-html5" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-8">
+            <i class="fab fa-css3-alt" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-9">
+            <i class="fas fa-database" style="color: white;"></i>
+        </div>
+        <div class="floating-skill skill-10">
+            <i class="fab fa-git-alt" style="color: white;"></i>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text animate__animated animate__fadeInLeft">
+                    <h1>Hi, I'm <span class="highlight">Abhishek Shukla</span></h1>
+                    <h2>Full-Stack Web Developer</h2>
+                    <p>Dedicated and skilled PHP Web Developer with experience in designing, developing, and maintaining robust web applications. Proficient in PHP, CodeIgniter, Laravel, and modern front-end technologies.</p>
+                    <div class="cta-buttons">
+                        <a href="images/abhishek-shukla-resume.pdf" class="btn btn-primary" download="Abhishek_Shukla_Resume">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                        <a href="tel:+918357025065" class="btn btn-outline">
+                            <i class="fas fa-phone-alt"></i> Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image animate__animated animate__fadeInRight">
+                    <div style="width: 300px; height: 300px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-laptop-code fa-8x" style="color: white;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+                <p>Passionate PHP Web Developer with expertise in modern web technologies</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a dedicated and skilled PHP Web Developer with experience in designing, developing, and maintaining robust web applications. Proficient in PHP, CodeIgniter, Laravel, and modern front-end technologies.</p>
+                    <p>I have a passion for creating efficient and scalable solutions and continuously learning new technologies to stay updated with industry trends. Currently seeking opportunities to leverage my technical expertise and contribute to innovative projects.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+91 8357025065</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Dewas, Madhya Pradesh, India</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>abhishektechin25@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-education">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Education</h3>
+                    <div class="education-item" style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--light-gray);">
+                        <h4>Master of Computer Applications</h4>
+                        <p style="color: var(--accent); font-weight: 600;">Sage University | 2023 - 2025</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Bachelor of Computer Applications</h4>
+                        <p style="color: var(--accent); font-weight: 600;">Vikram University | 2019 - 2022</p>
+                    </div>
+                    <div class="education-item" style="margin-top: 20px;">
+                        <h4>Training</h4>
+                        <p style="color: var(--accent); font-weight: 600;">PHP & SQL Training | Chamunda Institute Of Professional Studies | Aug 2022- Oct 2022</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background-color: #f8fafc;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Technical Skills</h2>
+                <p>Technologies and tools I work with</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <i class="fab fa-php"></i>
+                    <h3>PHP Development</h3>
+                    <p>Expertise in PHP with experience in building scalable web applications and APIs.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-laravel"></i>
+                    <h3>Laravel Framework</h3>
+                    <p>Proficient in Laravel for developing robust, secure, and maintainable applications.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <h3>CodeIgniter</h3>
+                    <p>Experience with CodeIgniter for rapid development of lightweight applications.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js-square"></i>
+                    <h3>JavaScript & jQuery</h3>
+                    <p>Skilled in frontend development with JavaScript, jQuery, and AJAX for dynamic interfaces.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>SQL Databases</h3>
+                    <p>Proficient in designing and managing SQL databases for web applications.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>API & System Integration</h3>
+                    <p>Experience with API integration, QR code systems, and biometric authentication.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-react"></i>
+                    <h3>React.js</h3>
+                    <p>Knowledge of React for building interactive user interfaces and single-page applications.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-node-js"></i>
+                    <h3>Node.js</h3>
+                    <p>Familiar with Node.js for server-side JavaScript development and building APIs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIXED: Experience & Education Section -->
+    <section id="experience" class="timeline-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Experience & Education</h2>
+                <p>My professional journey and academic background</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="date">May 2023 - Present</span>
+                        <h3>Full-Stack Developer (Laravel & CodeIgniter)</h3>
+                        <div class="company">Xlligent Softwares PVT LTD</div>
+                        <p>Developed comprehensive management systems for hospitals, schools, news portals, matrimony sites, real estate, and eCommerce platforms using Laravel and CodeIgniter frameworks.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="date">Feb 2023 - March 2023</span>
+                        <h3>Web Development Intern</h3>
+                        <div class="company">Vkaps IT Solutions Pvt. Ltd.</div>
+                        <p>Gained hands-on experience in the software development lifecycle by contributing to real-world web projects. Collaborated with developers to enhance technical proficiency.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="date">2023 - 2025</span>
+                        <h3>Master of Computer Applications</h3>
+                        <div class="company">Sage University</div>
+                        <p>Currently pursuing advanced studies in computer applications with focus on web technologies, software engineering, and modern development practices.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="date">2019 - 2022</span>
+                        <h3>Bachelor of Computer Applications</h3>
+                        <div class="company">Vikram University</div>
+                        <p>Completed undergraduate studies in computer applications with strong foundation in programming, databases, and web development fundamentals.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="date">Aug 2022 - Oct 2022</span>
+                        <h3>PHP & SQL Training</h3>
+                        <div class="company">Chamunda Institute Of Professional Studies, Dewas</div>
+                        <p>Acquired advanced skills in PHP web development and SQL database management through practical exercises and project work.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background-color: #f8fafc; padding: 100px 0;">
+    <div class="container">
+        <div class="section-title">
+            <h2>Featured Projects</h2>
+            <p>Innovative solutions across Web, Software, and Management Systems</p>
+        </div>
+
+        <div class="projects-grid">
+            
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/realestate.png" alt="Real Estate">
+                </div>
+                <div class="project-content">
+                    <h3>Real Estate Portals</h3>
+                    <p>High-performance listing websites with search filters and image galleries.</p>
+                    <div class="project-link-group">
+                        <a href="https://themoxa.com/" target="_blank" class="live-link">TheMoxa <i class="fas fa-external-link-alt"></i></a>
+                        <a href="https://ajahomes.com/" target="_blank" class="live-link">AjaHomes <i class="fas fa-external-link-alt"></i></a>
+                        <a href="https://pinakinhomes.com/" target="_blank" class="live-link">Pinakin <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag tag-html">HTML</span>
+                        <span class="tag tag-html">CSS</span>
+                        <span class="tag tag-js">JavaScript</span>
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-ui">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/crewzo.png" alt="Crewzo">
+                </div>
+                <div class="project-content">
+                    <h3>Crewzo - Real Estate ERP</h3>
+                    <p>Specialized management software to automate real estate business operations and tracking.</p>
+                    <div class="project-link-group">
+                        <a href="https://crewzo.in/" target="_blank" class="live-link">Visit Crewzo <i class="fas fa-rocket"></i></a>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-laravel">Laravel</span>
+                        <span class="tag tag-html">HTML/CSS</span>
+                        <span class="tag tag-js">JS/JQuery</span>
+                        <span class="tag tag-generic">AJAX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/hospital.png" alt="Hospital">
+                </div>
+                <div class="project-content">
+                    <h3>Hospital Management</h3>
+                    <p>End-to-end system with Biometric Authentication, Prescription, and Blood Bank modules.</p>
+                    <div class="project-tags">
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-generic">CodeIgniter</span>
+                        <span class="tag tag-js">JS/JQuery</span>
+                        <span class="tag tag-generic">AJAX</span>
+                        <span class="tag tag-generic"><i class="fas fa-fingerprint"></i> Biometric</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/school.png" alt="School">
+                </div>
+                <div class="project-content">
+                    <h3>School Management System</h3>
+                    <p>Advanced system with QR Code Attendance, Automated Payroll, and Admin Dashboards.</p>
+                    <div class="project-tags">
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-generic">CodeIgniter</span>
+                        <span class="tag tag-js">JS/JQuery</span>
+                        <span class="tag tag-generic">AJAX</span>
+                        <span class="tag tag-generic"><i class="fas fa-qrcode"></i> QR Attendance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/news.png" alt="News">
+                </div>
+                <div class="project-content">
+                    <h3>News Portal</h3>
+                    <p>Feature-rich portal with Trash Module for recovery and customized responsive frontend.</p>
+                    <div class="project-tags">
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-laravel">Laravel</span>
+                        <span class="tag tag-html">HTML/CSS</span>
+                        <span class="tag tag-js">JS/JQuery</span>
+                        <span class="tag tag-generic">AJAX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/vidhyasanskar.png" alt="Vidya Sanskar">
+                </div>
+                <div class="project-content">
+                    <h3>School Website</h3>
+                    <p>VidyaSanskar.in - Features student portals, event calendars, and parent-teacher modules.</p>
+                    <div class="project-link-group">
+                        <a href="https://vidyasanskar.in/" target="_blank" class="live-link">VidyaSanskar <i class="fas fa-link"></i></a>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag tag-html">HTML</span>
+                        <span class="tag tag-html">CSS</span>
+                        <span class="tag tag-js">JavaScript</span>
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-ui">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/rudved.png" alt="Rudved">
+                </div>
+                <div class="project-content">
+                    <h3>Ecommerce Portal</h3>
+                    <p>Rudved - Features products of rudved sarees, silvers.</p>
+                    <div class="project-link-group">
+                        <a href="https://rudved.xlligent.in/" target="_blank" class="live-link">Rudved <i class="fas fa-link"></i></a>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-laravel">Laravel</span>
+                        <span class="tag tag-js">JS/JQuery</span>
+                        <span class="tag tag-generic">AJAX</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card animate visible" style="opacity: 1; transform: none;">
+                <div class="project-circle-img">
+                    <img src="images/picskart.png" alt="Picskart">
+                </div>
+                <div class="project-content">
+                    <h3>Photography Portfolio</h3>
+                    <p>PicskartWeddings.com - High-performance portfolio with optimized image galleries.</p>
+                    <div class="project-link-group">
+                        <a href="https://picskartweddings.com/" target="_blank" class="live-link">View Portfolio <i class="fas fa-camera-retro"></i></a>
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag tag-php">PHP</span>
+                        <span class="tag tag-laravel">Laravel</span>
+                        <span class="tag tag-js">React</span>
+                        <span class="tag tag-js">JS/JQuery</span>
+                        <span class="tag tag-generic">AJAX</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <p>Feel free to contact me for opportunities or collaborations</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Contact Information</h3>
+                    <div class="contact-item" style="margin-bottom: 15px;">
+                        <i class="fas fa-phone-alt fa-lg"></i>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Phone</h4>
+                            <p>+91 8357025065</p>
+                        </div>
+                    </div>
+                    <div class="contact-item" style="margin-bottom: 15px;">
+                        <i class="fas fa-envelope fa-lg"></i>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Email</h4>
+                            <p>abhishektechin25@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item" style="margin-bottom: 15px;">
+                        <i class="fas fa-map-marker-alt fa-lg"></i>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Location</h4>
+                            <p>Dewas, Madhya Pradesh, India</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Send a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Abhishek Shukla</h3>
+                    <p>Full-Stack Web Developer specializing in Laravel and CodeIgniter frameworks. Passionate about building efficient, scalable web applications.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#about" style="color: white; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#skills" style="color: white; text-decoration: none;">Skills</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#experience" style="color: white; text-decoration: none;">Experience</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#projects" style="color: white; text-decoration: none;">Projects</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone-alt" style="margin-right: 10px;"></i> +91 8357025065</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> abhishektechin25@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Dewas, Madhya Pradesh, India</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Abhishek Shukla. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Mobile Navigation Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    const navLiLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section, header'); // tracking all sections
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.innerHTML = navLinks.classList.contains('active') 
+            ? '<i class="fas fa-times"></i>' 
+            : '<i class="fas fa-bars"></i>';
+    });
+    
+    // Close menu & Handle Active Click
+    navLiLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            
+            // Manual active class on click
+            navLiLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    // Active Tab on Scroll logic
+    window.addEventListener('scroll', () => {
+        let current = "";
+        sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - 100) {
+                current = section.getAttribute("id");
+            }
+        });
+
+        navLiLinks.forEach((a) => {
+            a.classList.remove("active");
+            if (a.getAttribute("href") === `#${current}`) {
+                a.classList.add("active");
+            }
+        });
+    });
+    
+    // Intersection Observer for animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.skill-card, .project-card, .timeline-item').forEach(el => {
+        observer.observe(el);
+    });
+    
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId === '#') return;
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Contact form
+    const contactForm = document.getElementById('contactForm');
+    if(contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+    }
+</script>
+</body>
+</html>
